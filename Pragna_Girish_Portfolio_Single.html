@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pragna Girish — Computer Science & Design Engineering student, AI enthusiast and UI/UX designer.">
+<title>Pragna Girish | CS × AI × Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--lime:#a3e635;--white:#fff;--cream:#fcfff7;--ink:#262626;--depth:#303030;--rule:#e5e5e5;--muted:#525252;--bg:#fff;--surface:#fcfff7;--text:#262626;--soft:#525252;--font:Inter,system-ui,sans-serif;--serif:Fraunces,Georgia,serif;--max:1200px;--section:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+body.dark{--bg:#171717;--surface:#222;--text:#f4f4f0;--soft:#c9c9c5;--rule:#3d3d3d}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.section{padding:var(--section) 0}
+.topographic{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.1;background-image:repeating-radial-gradient(ellipse at 20% 30%,transparent 0 32px,#777 33px 34px,transparent 35px 70px);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.site-header{height:68px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:50}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:14px;font-weight:600;letter-spacing:.05em;display:flex;align-items:center;gap:9px}
+.brand span{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--ink);background:var(--lime);font-size:11px}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:500}
+.nav-links a{position:relative}.nav-links a:not(.nav-contact):after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:currentColor;transition:.25s}.nav-links a:hover:after{width:100%}
+.nav-contact{background:var(--lime);border:1px solid var(--ink);padding:8px 13px;box-shadow:2px 2px 0 var(--ink);border-radius:4px}
+.theme-toggle,.menu-toggle{background:none;border:0;color:var(--text);cursor:pointer}.theme-toggle{font-size:18px;padding:5px}.menu-toggle{display:none;font-size:24px}
+.hero{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px}
+.eyebrow,.section-label,.project-meta,.timeline-kicker{font-size:12px;font-weight:600;letter-spacing:.1em}
+.eyebrow{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:6px 11px;margin-bottom:22px}
+.hero h1,.section-heading h2,.about-grid h2,.contact-copy h2{font-size:clamp(42px,5.2vw,70px);line-height:1.05;letter-spacing:-.045em;font-weight:600;max-width:780px}
+em{font-family:var(--serif);font-weight:500}
+.hero-text{font-size:18px;color:var(--soft);max-width:610px;margin:24px 0 30px;line-height:1.55}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;border-radius:4px;border:1px solid var(--ink);font-weight:500;cursor:pointer;transition:.18s}
+.btn-primary{background:var(--lime);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}.btn-primary:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn-secondary{background:var(--bg);color:var(--text)}.btn-secondary:hover{box-shadow:2px 2px 0 var(--ink)}
+.hero-visual{position:relative;min-height:480px;display:grid;place-items:center}.lime-halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--lime),rgba(163,230,53,.22) 40%,transparent 70%)}
+.profile-card{width:min(390px,80%);aspect-ratio:4/5;border:1px solid var(--ink);background:var(--surface);box-shadow:8px 8px 0 var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.profile-monogram{font-size:clamp(90px,13vw,160px);font-weight:600;letter-spacing:-.08em;line-height:1}
+.profile-caption{position:absolute;bottom:20px;left:22px;right:22px;border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em}
+.float-tag{position:absolute;background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:11px;letter-spacing:.07em;box-shadow:2px 2px 0 var(--ink)}.tag-one{top:16%;left:0}.tag-two{right:2%;top:35%;background:var(--lime)}.tag-three{bottom:13%;left:8%}
+.about-band,.projects-band,.cert-band,.footer{background:var(--surface)}
+.section-label{margin-bottom:35px;color:var(--soft)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}.about-grid h2{font-size:clamp(36px,4vw,54px)}.about-copy{font-size:18px;color:var(--soft);max-width:600px}.about-copy p+p{margin-top:18px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:60px}.stat-card{border:1px solid var(--rule);background:var(--bg);padding:24px;border-radius:8px;display:flex;flex-direction:column;gap:8px}.stat-card strong{font-size:46px;line-height:1;font-weight:600}.stat-card span{color:var(--soft);font-size:14px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-heading h2{font-size:clamp(36px,4.5vw,55px)}.section-heading p{max-width:400px;color:var(--soft)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.skill-card{border:1px solid var(--rule);background:var(--surface);padding:24px;border-radius:8px}.skill-card:last-child{grid-column:1/-1}.skill-card h3{font-size:18px;margin-bottom:18px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--rule);border-radius:999px;padding:5px 10px;font-size:12px;background:var(--bg);transition:.2s}.tags span:hover{border-color:var(--ink);background:var(--lime);color:var(--ink)}
+.projects-band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.project-card{display:grid;grid-template-columns:70px 1fr 150px;gap:25px;border:1px solid var(--ink);background:var(--bg);padding:30px;margin-top:16px;border-radius:8px;transition:.2s}.project-card:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}.project-number{font-size:16px;font-weight:600}.project-main h3{font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.03em;margin:8px 0 14px}.project-main p{color:var(--soft);font-size:16px;max-width:760px}.project-features{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}.project-features span{font-size:13px;color:var(--soft)}.project-features span:not(:last-child):after{content:" ·";margin-left:8px}.project-tags span{font-size:11px}.project-side{display:flex;flex-direction:column;justify-content:space-between;align-items:end;font-size:11px;color:var(--soft);letter-spacing:.07em}.arrow{font-size:28px;color:var(--text)}
+.timeline{position:relative;margin-top:30px}.timeline:before{content:"";position:absolute;left:154px;top:0;bottom:0;width:1px;background:var(--rule)}.timeline-item{display:grid;grid-template-columns:130px 48px 1fr;margin-bottom:50px}.timeline-date{font-size:11px;letter-spacing:.07em;color:var(--soft);padding-top:5px}.timeline-dot{width:11px;height:11px;border:2px solid var(--ink);background:var(--lime);border-radius:50%;justify-self:center;margin-top:5px;z-index:1}.timeline-content{padding-left:20px}.timeline-kicker{color:var(--soft);margin-bottom:8px}.timeline-content h3{font-size:25px;line-height:1.2;margin-bottom:7px}.timeline-content p{color:var(--soft)}.timeline-content strong{display:block;margin-top:7px}.timeline-content ul{padding-left:18px;color:var(--soft);max-width:800px}.timeline-content li{margin:7px 0}
+.cert-band{border-top:1px solid var(--rule)}.certificate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.certificate{min-height:180px;border:1px solid var(--rule);padding:22px;background:var(--bg);border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.certificate:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:2px 2px 0 var(--ink)}.certificate>span{font-size:11px;color:var(--soft)}.certificate h3{font-size:19px;line-height:1.2}.certificate p{font-size:13px;color:var(--soft)}
+.contact-section{background:var(--depth);color:#fff}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}.contact-copy .section-label{color:#ccc}.contact-copy h2{font-size:clamp(38px,4.7vw,58px)}.contact-copy>p{color:#c9c9c9;font-size:17px;max-width:520px;margin:24px 0 30px}.contact-links{display:flex;flex-direction:column;gap:10px}.contact-links a{display:inline-block;width:max-content;border-bottom:1px solid #777;padding-bottom:3px}.contact-links a:hover{color:var(--lime);border-color:var(--lime)}
+.contact-form{background:var(--cream);color:var(--ink);border:1px solid #fff;padding:25px;border-radius:8px;box-shadow:5px 5px 0 var(--lime);display:grid;gap:16px}.contact-form label{font-size:13px;font-weight:500;display:grid;gap:7px}.contact-form input,.contact-form textarea{width:100%;border:1px solid var(--ink);border-radius:4px;padding:11px 12px;background:#fff;color:#262626;outline:none}.contact-form input:focus,.contact-form textarea:focus{box-shadow:2px 2px 0 var(--lime)}.form-status{font-size:13px;min-height:20px}.form-status.error{color:#9b1c1c}.form-status.success{color:#176b3a}
+.footer{border-top:1px solid var(--rule);padding:32px 0}.footer-inner{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:30px}.footer strong{display:block;font-size:14px;letter-spacing:.06em}.footer span,.copyright{font-size:12px;color:var(--soft)}.footer-links{display:flex;gap:18px;font-size:13px}.footer-links a:hover{text-decoration:underline}.back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:1px solid var(--ink);background:var(--lime);color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:.25s;box-shadow:2px 2px 0 var(--ink);z-index:40}.back-top.visible{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:65px}.hero-visual{min-height:430px}.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.stats-grid{grid-template-columns:repeat(2,1fr)}.section-heading{display:block}.section-heading p{margin-top:15px}.certificate-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr}}
+@media(max-width:700px){.container{width:min(100% - 30px,var(--max))}.site-header,.nav{height:62px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:62px;left:15px;right:15px;background:var(--bg);border:1px solid var(--ink);padding:18px;flex-direction:column;align-items:stretch;gap:15px;box-shadow:3px 3px 0 var(--ink)}.nav-links.open{display:flex}.nav-contact{text-align:center}.theme-toggle{align-self:center}.hero{padding-top:50px}.hero h1{font-size:clamp(39px,12vw,55px)}.hero-text{font-size:16px}.hero-visual{min-height:380px}.profile-card{width:76%}.lime-halo{width:330px;height:330px}.tag-one{left:1%}.tag-two{right:0}.tag-three{bottom:7%}.section{padding:60px 0}.about-grid h2,.section-heading h2,.contact-copy h2{font-size:38px}.stats-grid,.skills-grid,.certificate-grid{grid-template-columns:1fr}.skill-card:last-child{grid-column:auto}.project-card{grid-template-columns:38px 1fr;gap:15px;padding:22px}.project-side{grid-column:2;flex-direction:row;align-items:center;margin-top:5px}.timeline:before{left:8px}.timeline-item{grid-template-columns:1fr;position:relative;padding-left:28px;margin-bottom:40px}.timeline-date{margin-bottom:8px}.timeline-dot{position:absolute;left:3px;top:2px}.timeline-content{padding-left:0}.footer-links{flex-wrap:wrap}.contact-form{box-shadow:3px 3px 0 var(--lime)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none}.project-card,.certificate,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="topographic" aria-hidden="true"></div>
+<header class="site-header" id="top">
+<nav class="nav container" aria-label="Primary navigation">
+<a class="brand" href="#top"><span>PG</span> PRAGNA GIRISH</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a><a class="nav-contact" href="#contact">Contact</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero container section">
+<div class="hero-copy reveal"><div class="eyebrow">COMPUTER SCIENCE × AI × DESIGN</div><h1>Designing and building <em>meaningful</em> digital experiences.</h1><p class="hero-text">Computer Science & Design Engineering student exploring AI, full-stack development and UI/UX to turn ideas into practical digital products.</p><div class="hero-actions"><a class="btn btn-primary" href="#projects">View My Work <span>↗</span></a><a class="btn btn-secondary" href="#contact">Let's Connect</a></div></div>
+<div class="hero-visual reveal"><div class="lime-halo"></div><div class="profile-card"><div class="profile-monogram">PG</div><div class="profile-caption"><span>PRAGNA GIRISH</span><strong>CS × AI × DESIGN</strong></div></div><span class="float-tag tag-one">AI ENTHUSIAST</span><span class="float-tag tag-two">UI/UX</span><span class="float-tag tag-three">FULL STACK</span></div>
+</section>
+
+<section class="about-band"><div class="container section" id="about"><div class="section-label reveal">01 / ABOUT</div><div class="about-grid"><h2 class="reveal">A little about <em>me.</em></h2><div class="about-copy reveal"><p>I'm Pragna, a Computer Science and Design Engineering student at K.S. Institute of Technology, Bangalore, with a strong interest in AI, UI/UX and practical software development.</p><p>I've worked on AI-assisted full-stack applications and gained hands-on UI/UX experience through my internship at InternPe. I enjoy learning new tools, turning ideas into usable products, and contributing in collaborative environments.</p></div></div><div class="stats-grid"><div class="stat-card reveal"><strong>8.6</strong><span>CGPA / 10</span></div><div class="stat-card reveal"><strong>2027</strong><span>Graduation</span></div><div class="stat-card reveal"><strong>2+</strong><span>Major Projects</span></div><div class="stat-card reveal"><strong>AI</strong><span>Focus Area</span></div></div></div></section>
+
+<section class="section container" id="skills"><div class="section-label reveal">02 / SKILLS</div><div class="section-heading reveal"><h2>Tools I <em>work</em> with.</h2><p>A practical toolkit spanning development, design and AI-assisted workflows.</p></div><div class="skills-grid">
+<article class="skill-card reveal"><h3>Programming</h3><div class="tags"><span>Python</span><span>SQL</span></div></article>
+<article class="skill-card reveal"><h3>Development</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>Prisma ORM</span></div></article>
+<article class="skill-card reveal"><h3>Design</h3><div class="tags"><span>Figma</span><span>Canva</span><span>UI/UX Design</span><span>Wireframing</span><span>Prototyping</span><span>Design Systems</span></div></article>
+<article class="skill-card reveal"><h3>AI Tools</h3><div class="tags"><span>Cursor AI</span><span>Windsurf</span><span>ChatGPT</span><span>Gemini</span><span>Claude</span><span>Perplexity AI</span><span>Google AI Studio</span><span>Google Colab</span></div></article>
+<article class="skill-card reveal"><h3>Tools</h3><div class="tags"><span>GitHub</span><span>VS Code</span><span>Thunder Client</span><span>Neon</span><span>Render</span></div></article>
+</div></section>
+
+<section class="projects-band" id="projects"><div class="container section"><div class="section-label reveal">03 / PROJECTS</div><div class="section-heading reveal"><h2>Projects that <em>solve</em> problems.</h2><p>Selected academic and personal work built across AI, fintech and productivity.</p></div>
+<article class="project-card reveal"><div class="project-number">01</div><div class="project-main"><div class="project-meta">AI-ASSISTED FINTECH LMS</div><h3>MindsetMovez — Mind Your Own Money</h3><p>An AI-assisted FinTech LMS platform integrating structured financial literacy courses with interactive quizzes, expert consultations and secure payments.</p><div class="project-features"><span>Financial literacy</span><span>Interactive quizzes</span><span>Expert consultations</span><span>Razorpay</span></div><div class="tags project-tags"><span>React.js</span><span>Node.js</span><span>PostgreSQL</span><span>Neon</span><span>Render</span><span>Razorpay</span></div></div><div class="project-side"><span>2025 — PRESENT</span><span class="arrow">↗</span></div></article>
+<article class="project-card reveal"><div class="project-number">02</div><div class="project-main"><div class="project-meta">AI TASK MANAGEMENT</div><h3>FinishAI</h3><p>An AI-powered task management web application combining secure JWT authentication, complete CRUD task management and Gemini-powered task breakdown and smart task suggestions.</p><div class="project-features"><span>JWT authentication</span><span>Task CRUD</span><span>Gemini API</span><span>Smart suggestions</span></div><div class="tags project-tags"><span>React.js</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span><span>Google Gemini API</span></div></div><div class="project-side"><span>2026</span><span class="arrow">↗</span></div></article>
+</div></section>
+
+<section class="section container" id="experience"><div class="section-label reveal">04 / EXPERIENCE & EDUCATION</div><div class="section-heading reveal"><h2>Where I've <em>learned.</em></h2></div><div class="timeline">
+<div class="timeline-item reveal"><div class="timeline-date">APR 2026 — MAY 2026</div><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-kicker">INTERNSHIP</div><h3>UI/UX Intern — InternPe</h3><ul><li>Built responsive user interfaces and defined user flows for mobile and web applications.</li><li>Designed high-fidelity prototypes for an e-commerce platform and food delivery application.</li><li>Created dynamic UI component libraries in Figma using auto-layout, components and interactive variants.</li><li>Conducted user research and behavioral analysis for checkout processes and feedback menus.</li><li>Maintained cohesive typography, color schemes and iconography across application states.</li></ul></div></div>
+<div class="timeline-item reveal"><div class="timeline-date">2023 — PRESENT</div><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-kicker">EDUCATION</div><h3>B.E. — Computer Science and Design</h3><p>K.S. Institute of Technology, Bangalore</p><strong>CGPA: 8.6 / 10</strong></div></div>
+<div class="timeline-item reveal"><div class="timeline-date">2021 — 2023</div><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-kicker">EDUCATION</div><h3>Pre-University Course (PUC)</h3><p>PES PU College, Bangalore</p><strong>94%</strong></div></div>
+<div class="timeline-item reveal"><div class="timeline-date">2021</div><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-kicker">EDUCATION</div><h3>ICSE — 10th</h3><p>Little Flower Public School</p></div></div>
+</div></section>
+
+<section class="cert-band" id="certificates"><div class="container section"><div class="section-label reveal">05 / CERTIFICATES</div><div class="section-heading reveal"><h2>Learning with <em>intent.</em></h2><p>Recent certifications and learning milestones.</p></div><div class="certificate-grid">
+<article class="certificate reveal"><span>01</span><h3>Google AI Professional Certificate</h3><p>Google · July 2026</p></article>
+<article class="certificate reveal"><span>02</span><h3>Master the Art of Prompting</h3><p>IBM · June 2026</p></article>
+<article class="certificate reveal"><span>03</span><h3>Google AI Fundamentals</h3><p>Google · March 2026</p></article>
+<article class="certificate reveal"><span>04</span><h3>Google AI for Brainstorming and Planning</h3><p>Google · March 2026</p></article>
+<article class="certificate reveal"><span>05</span><h3>Python using AI Workshop</h3><p>AI for Techies · June 2026</p></article>
+<article class="certificate reveal"><span>06</span><h3>Certificate of Participation (AI)</h3><p>JSS Academy of Technical Education Karnataka · April 2026</p></article>
+<article class="certificate reveal"><span>07</span><h3>Advaya 2.0 Hackathon Participant</h3><p>BGSCET · April 2026</p></article>
+</div></div></section>
+
+<section class="contact-section" id="contact"><div class="container section"><div class="contact-grid"><div class="contact-copy reveal"><div class="section-label">06 / CONTACT</div><h2>Have an idea? Let's <em>build</em> it.</h2><p>Whether you're looking for a developer, designer, AI enthusiast, or someone eager to learn and contribute, I'd love to connect.</p><div class="contact-links"><a href="mailto:pragnagkr@gmail.com">pragnagkr@gmail.com ↗</a><a href="tel:+918105619638">+91 8105619638 ↗</a><a href="https://www.linkedin.com/in/pragna-girish-034a66311" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+<form class="contact-form reveal" id="contactForm" novalidate><label>Name<input id="name" type="text" required placeholder="Your name"></label><label>Email<input id="email" type="email" required placeholder="you@example.com"></label><label>Subject<input id="subject" type="text" required placeholder="What would you like to discuss?"></label><label>Message<textarea id="message" rows="5" required placeholder="Tell me a little about it..."></textarea></label><button class="btn btn-primary" type="submit">Send Message <span>↗</span></button><p class="form-status" id="formStatus" role="status"></p></form>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><div><strong>PRAGNA GIRISH</strong><span>Computer Science × AI × Design</span></div><div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/pragna-girish-034a66311" target="_blank" rel="noopener">LinkedIn</a></div><div class="copyright">© 2026 Pragna Girish.</div></div></footer>
+<button class="back-top" id="backTop" aria-label="Scroll to top">↑</button>
+
+<script>
+const body=document.body,themeToggle=document.getElementById("themeToggle"),menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks"),backTop=document.getElementById("backTop");
+if(localStorage.getItem("pragna-theme")==="dark"){body.classList.add("dark");themeToggle.textContent="☀"}
+themeToggle.addEventListener("click",()=>{body.classList.toggle("dark");const dark=body.classList.contains("dark");localStorage.setItem("pragna-theme",dark?"dark":"light");themeToggle.textContent=dark?"☀":"☾"});
+menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",open);menuToggle.textContent=open?"×":"☰"});
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰"}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(e=>observer.observe(e));
+window.addEventListener("scroll",()=>backTop.classList.toggle("visible",scrollY>500));
+backTop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+const form=document.getElementById("contactForm"),status=document.getElementById("formStatus");
+form.addEventListener("submit",e=>{e.preventDefault();status.className="form-status";const name=document.getElementById("name").value.trim(),email=document.getElementById("email").value.trim(),subject=document.getElementById("subject").value.trim(),message=document.getElementById("message").value.trim();if(!name||!email||!subject||!message){status.textContent="Please complete all fields.";status.classList.add("error");return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Please enter a valid email address.";status.classList.add("error");return}status.textContent="Thanks! Your message has been validated. Please use email or LinkedIn to send it.";status.classList.add("success");form.reset()});
+</script>
+</body>
+</html>
